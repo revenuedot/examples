@@ -30,12 +30,16 @@ describe("parseRedemptionUrl", () => {
   it("accepts /r/<token> on a custom domain", () => {
     expect(parseRedemptionUrl(`https://pay.scanner.example/r/${TOKEN}`, "https://pay.scanner.example/go-pro", null)?.deepLink).toBeNull();
   });
+  it("accepts a self-hosted pay base with its own path (REVENUEDOT_PAY_URL)", () => {
+    expect(parseRedemptionUrl(`https://example.com/checkout/r/${TOKEN}`, "https://example.com/checkout/scanner/go-pro", null)?.token).toBe(TOKEN);
+  });
   it("refuses other hosts, schemes, paths and malformed tokens", () => {
     for (const raw of [
       `https://evil.example/pay/r/${TOKEN}`,
       `http://api.revenuedot.app/pay/r/${TOKEN}`,
       `javascript:alert(1)//api.revenuedot.app/pay/r/${TOKEN}`,
       `https://api.revenuedot.app/pay/scanner/${TOKEN}`,
+      `https://api.revenuedot.app/pay/r/${TOKEN}/extra`,
       `https://api.revenuedot.app/pay/r/${TOKEN}?next=https://evil.example`,
       "https://api.revenuedot.app/pay/r/rdrt_short",
       "https://api.revenuedot.app/pay/r/not-a-token-at-all-not-a-token",

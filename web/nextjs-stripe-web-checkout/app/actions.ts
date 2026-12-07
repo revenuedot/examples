@@ -9,8 +9,8 @@ import { purchaseLinkUrl, settings } from "@/lib/revenuedot";
 import { currentAppUserId, signIn, signOut } from "@/lib/session";
 
 /**
- * Sends the buyer to the purchase link. A signed-in buyer's app user id comes from the session, never from the form,
- * so nobody can attach a purchase to someone else's account by editing the page.
+ * Sends the buyer to the purchase link. A signed-in buyer's app user id comes from your authenticated session, never
+ * from a form field. (Anyone can still open the purchase link with any app_user_id; that only gifts the purchase.)
  */
 export async function startCheckout(form: FormData): Promise<void> {
   const { purchaseLinkUrl: link } = settings();

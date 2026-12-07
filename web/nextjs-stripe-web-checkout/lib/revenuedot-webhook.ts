@@ -61,13 +61,16 @@ export function verifySignature(
 /** Optional second check: the Authorization header value you configured on the webhook. */
 export function authorizationMatches(header: string | null, expected: string | undefined): boolean {
   if (!expected) return true;
-  if (!header || header.length !== expected.length) return false;
-  return timingSafeEqual(Buffer.from(header), Buffer.from(expected));
+  if (!header) return false;
+  // Compare bytes, not characters: timingSafeEqual throws on buffers of different byte lengths.
+  const a = Buffer.from(header), b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 /**
  * Deliveries are at-least-once: a retry after a timeout can bring the same event twice.
- * This in-memory set is enough for the example; in production store event.id with a unique index.
+ * This in-memory set is enough for the example; in production store event.id with a unique index, in the same
+ * transaction as the work, so a handler that fails does not mark the event as done.
  */
 const seen = new Set<string>();
 export function firstDelivery(eventId: string): boolean {

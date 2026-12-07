@@ -4,6 +4,7 @@
 // Docs: https://revenuedot.app/docs/guides/redemption-links   Migrate from RevenueCat: https://revenuedot.app/docs/migrate
 import Link from "next/link";
 import { parseRedemptionUrl, settings } from "@/lib/revenuedot";
+import { currentAppUserId } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,17 @@ export default async function Success({ searchParams }: { searchParams: Promise<
 
   // This page is only a thank-you. Whether the buyer has access is decided by RevenueDot (see the home page's
   // server-side check), never by this URL, which anyone can open.
+  if (!redemption && !(await currentAppUserId())) {
+    // A guest whose link is missing or was refused: the link is also emailed, so point there instead of claiming an account.
+    if (raw) console.warn("ignored a redemption_url that is not on the purchase link's host");
+    return (
+      <>
+        <h1>Thanks for your purchase</h1>
+        <p>Check your email for the link that unlocks the app. Open it on the phone where the app is installed.</p>
+        <Link className="button secondary" href="/">Back</Link>
+      </>
+    );
+  }
   if (!redemption) {
     return (
       <>

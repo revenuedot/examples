@@ -28,8 +28,8 @@ export interface Redemption {
 
 /**
  * Reads the `redemption_url` RevenueDot adds when it redirects to your success page. The query string is
- * attacker-controlled (anyone can open /success?redemption_url=…), so only a link on the purchase link's own host,
- * at `/pay/r/<token>` (or `/r/<token>` on a custom domain), is accepted. Anything else is ignored rather than linked.
+ * attacker-controlled (anyone can open /success?redemption_url=…), so only a link on the purchase link's own host, ending in
+ * `/r/<token>` (`/pay/r/…` by default, `/r/…` on a custom domain), is accepted. Anything else is ignored, not linked.
  */
 export function parseRedemptionUrl(raw: string | null | undefined, purchaseLinkUrl: string, appScheme?: string | null): Redemption | null {
   if (!raw) return null;
@@ -40,7 +40,7 @@ export function parseRedemptionUrl(raw: string | null | undefined, purchaseLinkU
     return null;
   }
   if (url.origin !== new URL(purchaseLinkUrl).origin || url.search || url.hash) return null;
-  const m = /^\/(?:pay\/)?r\/([^/]+)$/.exec(url.pathname);
+  const m = /^(?:\/[^/]+)*\/r\/([^/]+)$/.exec(url.pathname);
   const token = m?.[1];
   if (!token || !TOKEN.test(token)) return null;
   const scheme = appScheme && /^[a-z][a-z0-9+.-]*$/i.test(appScheme) ? appScheme : null;
