@@ -34,7 +34,7 @@ supabase functions deploy revenuedot-webhook --no-verify-jwt
 1. RevenueDot sends `POST` with `Content-Type: application/json`, your `Authorization` header (if you set one) and `X-RevenueCat-Webhook-Signature: t=<unix seconds>,v1=<hex>`. See [Webhooks](https://revenuedot.app/docs/guides/webhooks).
 2. The function reads the **raw body** with `request.arrayBuffer()` and checks `v1 == HMAC-SHA256(signing_secret, "<t>.<raw body>")` in constant time (`crypto.subtle.verify`), and that `t` is within 5 minutes. Calling `request.json()` first and re-serialising would change the bytes and fail the check.
 3. It remembers `event.id`, so a retried delivery is answered `200` without being processed twice. The example keeps ids in memory, which lasts only as long as one function instance; insert `event.id` into a table with a unique index in production.
-4. It answers **HTTP 200**. RevenueDot counts only 200 as delivered; any other status or a timeout (60 seconds) is retried after 5, 10, 20, 40 and 80 minutes, then marked failed. Failed deliveries can be retried from the dashboard or with `POST /v2/projects/{project_id}/webhooks/{webhook_id}/deliveries/{delivery_id}/retry`.
+4. It answers **HTTP 200**. RevenueDot counts only 200 as delivered; any other status or a timeout (60 seconds) is retried after 2.5, 5, 10, 20 and 40 minutes, then marked failed. Failed deliveries can be retried from the dashboard or with `POST /v2/projects/{project_id}/webhooks/{webhook_id}/deliveries/{delivery_id}/retry`.
 5. Event types and payloads: [Webhook events](https://revenuedot.app/docs/api/webhook-events). For the current state of a customer, call `GET /v1/subscribers/{app_user_id}` with a secret key rather than rebuilding it from events.
 
 ## Migrate from RevenueCat
