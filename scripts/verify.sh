@@ -39,6 +39,7 @@ if has node; then
   step "backend/nestjs-webhook" backend/nestjs-webhook bash -c "$NPM && npm test"
   step "web/purchases-js-vite" web/purchases-js-vite bash -c "$NPM && npm run build >/dev/null"
   step "web/nextjs-purchases-js" web/nextjs-purchases-js bash -c "$NPM && npm run typecheck && npm run build >/dev/null"
+  step "web/nextjs-stripe-web-checkout" web/nextjs-stripe-web-checkout bash -c "$NPM && npm test && npm run typecheck && npm run build >/dev/null"
   step "web/vanilla-js" web/vanilla-js bash -c "$NPM && npm run build >/dev/null"
   step "mobile/react-native-expo" mobile/react-native-expo bash -c "$NPM && npm run typecheck"
   step "mobile/react-native-expo-focus" mobile/react-native-expo-focus bash -c "$NPM && npm run typecheck"

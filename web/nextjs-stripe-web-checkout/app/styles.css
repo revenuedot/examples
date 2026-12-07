@@ -1,0 +1,33 @@
+/* RevenueDot example styles: white and ink, hairlines, one gold accent, the system font, light and dark mode. */
+:root {
+  --bg: #ffffff;
+  --ink: #0a0a0a;
+  --ink2: rgba(10, 10, 10, 0.6);
+  --hairline: rgba(10, 10, 10, 0.12);
+  --accent: #f7b500;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --ink: #f5f5f5;
+    --ink2: rgba(245, 245, 245, 0.62);
+    --hairline: rgba(245, 245, 245, 0.16);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 440px; margin: 0 auto; padding: 48px 16px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+p { margin: 0 0 16px; }
+.muted { color: var(--ink2); font-size: 14px; }
+.dot { display: inline-block; width: 8px; height: 8px; background: var(--accent); margin-right: 8px; vertical-align: middle; }
+section { border-top: 1px solid var(--hairline); padding: 24px 0; }
+ul { padding-left: 20px; margin: 0 0 16px; }
+label { display: block; font-size: 14px; margin-bottom: 6px; }
+input { width: 100%; font: inherit; padding: 12px; border: 1px solid var(--hairline); background: transparent; color: var(--ink); margin-bottom: 12px; }
+button, .button { display: block; width: 100%; text-align: center; font: inherit; font-weight: 600; padding: 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; text-decoration: none; }
+button.secondary, .button.secondary { background: transparent; color: var(--ink); }
+button:focus-visible, .button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-size: 13px; word-break: break-all; }
+.stack > * + * { margin-top: 12px; }
