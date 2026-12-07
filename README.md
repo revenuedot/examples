@@ -7,13 +7,13 @@
 
 # RevenueDot examples
 
-**36 complete, runnable apps, webhook backends and self-host recipes for [RevenueDot](https://revenuedot.app), the open-source RevenueCat alternative.**<br>
+**37 complete, runnable apps, webhook backends and self-host recipes for [RevenueDot](https://revenuedot.app), the open-source RevenueCat alternative.**<br>
 One folder per stack, each with a README, a `.env.example`, the exact commands to run it, and a note on what was run and against what.
 
 [Main repository](https://github.com/revenuedot/revenuedot) · [Docs](https://revenuedot.app/docs) · [Migrate from RevenueCat](https://revenuedot.app/docs/migrate) · [Start for free on RevenueDot Cloud](https://app.revenuedot.app/signup)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0A0A0A)](LICENSE)
-[![Examples](https://img.shields.io/badge/examples-36-0A0A0A)](#examples)
+[![Examples](https://img.shields.io/badge/examples-37-0A0A0A)](#examples)
 [![Works with the RevenueCat SDK](https://img.shields.io/badge/works%20with-the%20RevenueCat%20SDK-0A0A0A)](https://github.com/revenuedot/revenuedot#compatibility)
 
 </div>
@@ -41,6 +41,7 @@ RevenueDot implements the API the RevenueCat SDKs call, so an app points its SDK
 | Mobile: React Native (Expo) full sample app (onboarding, two-page paywall) | [`mobile/react-native-expo-focus`](mobile/react-native-expo-focus) | Typecheck and expo-doctor pass; web run verified with a Test Store purchase; native builds unverified |
 | Web: React + Vite + purchases-js | [`web/purchases-js-vite`](web/purchases-js-vite) | Typecheck, build and a Playwright Test Store purchase against a server |
 | Web: Next.js App Router + purchases-js | [`web/nextjs-purchases-js`](web/nextjs-purchases-js) | Typecheck, build and a Playwright Test Store purchase against a server |
+| Web: Next.js App Router, Stripe web checkout with purchase and redemption links | [`web/nextjs-stripe-web-checkout`](web/nextjs-stripe-web-checkout) | Tests, typecheck and build; Live: paid on real Stripe Checkout (test mode) through a RevenueDot server, redeemed into an app user (`pro` active), signed `INITIAL_PURCHASE` and `PURCHASE_REDEEMED` received, 2026-12-07 |
 | Web: vanilla TypeScript + purchases-js | [`web/vanilla-js`](web/vanilla-js) | Typecheck, build and a Playwright Test Store purchase against a server |
 | Backend: Next.js route handler | [`backend/nextjs-webhook`](backend/nextjs-webhook) | Tests; Live: a real RevenueDot delivered a signed `INITIAL_PURCHASE` ([`e2e-webhook.sh`](scripts/e2e-webhook.sh)) |
 | Backend: Node.js + Express | [`backend/node-express-webhook`](backend/node-express-webhook) | Tests; Live: a real RevenueDot delivered a signed `INITIAL_PURCHASE` ([`e2e-webhook.sh`](scripts/e2e-webhook.sh)) |

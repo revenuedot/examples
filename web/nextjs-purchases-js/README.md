@@ -45,7 +45,7 @@ With the placeholder key from `.env.example` the funnel still runs end to end wi
 - **Test Store:** with a `test_` key, `purchase({ rcPackage })` shows purchases-js's own "Test Store Purchase" dialog and then posts `POST /v1/receipts` with a `test_<ms>_<uuid>` token, which RevenueDot's Test Store accepts without Stripe or any store account. See [Test Store](https://revenuedot.app/docs/guides/test-store).
 - **Prices show $0.00** with the seeded Test Store products, because RevenueDot's catalog does not store Test Store prices yet. The savings badge and per-week line are hidden at $0.
 - **No restore on the web.** purchases-js has no `restorePurchases()`: web purchases belong to the app user id, so signing in is how a user gets them back.
-- **Real web payments** (`rcb_` RevenueCat Billing keys, Stripe or Paddle) are not supported by RevenueDot yet; see [What differs from RevenueCat](https://revenuedot.app/docs/migrate/what-differs).
+- **Real web payments:** purchases-js's own checkout for `rcb_` RevenueCat Billing keys is not supported by RevenueDot. Sell with Stripe through a RevenueDot purchase link instead, as in [`web/nextjs-stripe-web-checkout`](../nextjs-stripe-web-checkout).
 
 ## Migrate from RevenueCat
 ```diff
