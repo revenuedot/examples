@@ -37,7 +37,7 @@ class RevenueDotWebhookController
         }
 
         // At-least-once delivery: the same event.id can arrive twice. Cache::add only writes when the key
-        // is missing, atomically; keep ids longer than the retry window (about 2.5 hours).
+        // is missing, atomically; keep ids longer than the retry window (about 80 minutes).
         // Use a unique index in your database in production.
         if (! Cache::add('revenuedot-webhook:'.($event['id'] ?? ''), true, now()->addDays(7))) {
             return response()->json(['received' => true, 'duplicate' => true]);

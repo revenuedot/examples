@@ -20,7 +20,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const { event } = JSON.parse(rawBody) as WebhookPayload;
-  // Only HTTP 200 counts as delivered; anything else is retried after 5, 10, 20, 40 and 80 minutes.
+  // Only HTTP 200 counts as delivered; anything else is retried after 2.5, 5, 10, 20 and 40 minutes.
   if (!firstDelivery(event.id)) return Response.json({ received: true, duplicate: true });
 
   switch (event.type) {
